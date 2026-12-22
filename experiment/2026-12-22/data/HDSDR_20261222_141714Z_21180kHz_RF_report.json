@@ -1,0 +1,221 @@
+{
+  "file": "HDSDR_20261222_141714Z_21180kHz_RF.wav",
+  "tref": "edges",
+  "bursts_fitted": 2387,
+  "timing_residual_rms_ms": 0.2876947965382146,
+  "clock_drift_ppm": 1.3596405388227595,
+  "offset_hz": 1500.0,
+  "doppler_grid_hz": [
+    -2.7777777777777777,
+    0.0,
+    2.7777777777777777
+  ],
+  "pfa": 0.001,
+  "detections": [
+    {
+      "delay_ms": 57.327,
+      "extent_ms": 0.33,
+      "control_z_local": 8.4,
+      "above_control": false,
+      "doppler_hz": -2.78,
+      "bursts": 2317,
+      "z": 5.8,
+      "snr_per_burst_db": -9.0,
+      "path_km": 17186,
+      "ground_range_km_if_backscatter": 8593,
+      "label": "backscatter/other"
+    },
+    {
+      "delay_ms": 137.413,
+      "extent_ms": 1.92,
+      "control_z_local": 9.1,
+      "above_control": true,
+      "doppler_hz": 0.0,
+      "bursts": 2398,
+      "z": 139.6,
+      "snr_per_burst_db": 4.8,
+      "path_km": 41195,
+      "ground_range_km_if_backscatter": 20598,
+      "label": "RTW1"
+    }
+  ],
+  "warnings": [],
+  "control_max_z": 14.417350830247127,
+  "timing_uncalibrated": false,
+  "timing_drift_corrected_us_per_s": -1.1242,
+  "drift_before_correction": {
+    "delay_ms": 137.619,
+    "slope_us_per_s": -1.1242,
+    "sigma_us_per_s": 0.0237,
+    "total_ms": -1.294,
+    "residual_ms": 0.04,
+    "blocks": 20,
+    "implied_doppler_hz": 23.8,
+    "echo_doppler_hz": 0.0,
+    "doppler_step_hz": 2.78,
+    "corrected": false
+  },
+  "drift": {
+    "delay_ms": 137.413,
+    "slope_us_per_s": -0.0129,
+    "sigma_us_per_s": 0.0231,
+    "total_ms": -0.015,
+    "residual_ms": 0.038,
+    "blocks": 20,
+    "implied_doppler_hz": 0.3,
+    "echo_doppler_hz": 0.0,
+    "doppler_step_hz": 2.78,
+    "corrected": true
+  },
+  "rtw2": {
+    "window_ms": [
+      271.4,
+      280.4
+    ],
+    "z_max": 2.2,
+    "z_threshold": 5.1,
+    "coherent_z_max": 3.5,
+    "ul_snr_per_burst_db": -10.9,
+    "ul_rel_rtw1_db": -15.7,
+    "detected": false,
+    "coherent_detected": []
+  },
+  "coherent": {
+    "M": 8,
+    "cit_s": 4.0,
+    "blocks": 304,
+    "detections": [
+      {
+        "delay_ms": 137.417,
+        "z": 59.3,
+        "doppler_hz": -0.375
+      }
+    ],
+    "res_hz": 0.25
+  },
+  "self_calibration": null,
+  "schedule": {
+    "code_bits": 7,
+    "chiprate": 1500.0,
+    "period_ms": 500.0,
+    "preset": "rtw",
+    "fs": 48000,
+    "tone": 1500.0,
+    "beta": 0.35,
+    "span": 8,
+    "taps": [
+      7,
+      6
+    ],
+    "sideband": "USB",
+    "ptt_lead_ms": 80.0,
+    "ptt_tail_ms": 10.0,
+    "n_bursts": 2470,
+    "period_samples": 24000,
+    "first_burst_sample": 48000,
+    "burst_samples": 4320,
+    "code_lead_samples": 128,
+    "on_ms": 90.0,
+    "code_len": 127,
+    "wav": "rtw1200.wav",
+    "band_hz": [
+      487.4999999999999,
+      2512.5
+    ],
+    "callsign": "F6EPY",
+    "skip": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      1200,
+      1201,
+      1202,
+      1203,
+      1204,
+      1205,
+      1206,
+      1207,
+      1208,
+      1209,
+      1210,
+      1211,
+      1212,
+      1213,
+      1214,
+      1215,
+      1216,
+      1217,
+      2400,
+      2401,
+      2402,
+      2403,
+      2404,
+      2405,
+      2406,
+      2407,
+      2408,
+      2409,
+      2410,
+      2411,
+      2412,
+      2413,
+      2414,
+      2415,
+      2416,
+      2417,
+      2452,
+      2453,
+      2454,
+      2455,
+      2456,
+      2457,
+      2458,
+      2459,
+      2460,
+      2461,
+      2462,
+      2463,
+      2464,
+      2465,
+      2466,
+      2467,
+      2468,
+      2469
+    ],
+    "id_events": [
+      [
+        48000,
+        400320
+      ],
+      [
+        28848000,
+        400320
+      ],
+      [
+        57648000,
+        400320
+      ],
+      [
+        58896000,
+        400320
+      ]
+    ],
+    "id_text": "DE F6EPY F6EPY",
+    "n_active": 2398
+  }
+}

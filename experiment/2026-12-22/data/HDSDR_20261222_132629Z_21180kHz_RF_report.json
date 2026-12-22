@@ -1,0 +1,309 @@
+{
+  "file": "HDSDR_20261222_132629Z_21180kHz_RF.wav",
+  "tref": "edges",
+  "bursts_fitted": 596,
+  "timing_residual_rms_ms": 0.29110277772051385,
+  "clock_drift_ppm": 1.2169891607793915,
+  "offset_hz": 1500.0,
+  "doppler_grid_hz": [
+    -2.7777777777777777,
+    0.0,
+    2.7777777777777777
+  ],
+  "pfa": 0.001,
+  "detections": [
+    {
+      "delay_ms": 54.791,
+      "extent_ms": 0.17,
+      "doppler_hz": 2.78,
+      "bursts": 585,
+      "z": 5.5,
+      "snr_per_burst_db": -6.4,
+      "path_km": 16426,
+      "ground_range_km_if_backscatter": 8213,
+      "label": "backscatter/other"
+    },
+    {
+      "delay_ms": 56.785,
+      "extent_ms": 0.17,
+      "doppler_hz": 2.78,
+      "bursts": 586,
+      "z": 5.4,
+      "snr_per_burst_db": -6.5,
+      "path_km": 17024,
+      "ground_range_km_if_backscatter": 8512,
+      "label": "backscatter/other"
+    },
+    {
+      "delay_ms": 60.854,
+      "extent_ms": 2.42,
+      "doppler_hz": -2.78,
+      "bursts": 590,
+      "z": 10.3,
+      "snr_per_burst_db": -3.7,
+      "path_km": 18244,
+      "ground_range_km_if_backscatter": 9122,
+      "label": "backscatter/other"
+    },
+    {
+      "delay_ms": 63.73,
+      "extent_ms": 0.67,
+      "doppler_hz": -2.78,
+      "bursts": 590,
+      "z": 7.1,
+      "snr_per_burst_db": -5.3,
+      "path_km": 19106,
+      "ground_range_km_if_backscatter": 9553,
+      "label": "backscatter/other"
+    },
+    {
+      "delay_ms": 65.915,
+      "extent_ms": 0.42,
+      "doppler_hz": 2.78,
+      "bursts": 590,
+      "z": 6.1,
+      "snr_per_burst_db": -6.0,
+      "path_km": 19761,
+      "ground_range_km_if_backscatter": 9880,
+      "label": "backscatter/other"
+    },
+    {
+      "delay_ms": 67.06,
+      "extent_ms": 0.42,
+      "doppler_hz": 2.78,
+      "bursts": 590,
+      "z": 5.7,
+      "snr_per_burst_db": -6.3,
+      "path_km": 20104,
+      "ground_range_km_if_backscatter": 10052,
+      "label": "backscatter/other"
+    },
+    {
+      "delay_ms": 68.658,
+      "extent_ms": 0.58,
+      "doppler_hz": -2.78,
+      "bursts": 590,
+      "z": 6.0,
+      "snr_per_burst_db": -6.1,
+      "path_km": 20583,
+      "ground_range_km_if_backscatter": 10292,
+      "label": "backscatter/other"
+    },
+    {
+      "delay_ms": 69.394,
+      "extent_ms": 0.33,
+      "doppler_hz": -2.78,
+      "bursts": 590,
+      "z": 5.4,
+      "snr_per_burst_db": -6.5,
+      "path_km": 20804,
+      "ground_range_km_if_backscatter": 10402,
+      "label": "backscatter/other"
+    },
+    {
+      "delay_ms": 71.605,
+      "extent_ms": 0.25,
+      "doppler_hz": 0.0,
+      "bursts": 598,
+      "z": 5.6,
+      "snr_per_burst_db": -6.4,
+      "path_km": 21467,
+      "ground_range_km_if_backscatter": 10733,
+      "label": "backscatter/other"
+    },
+    {
+      "delay_ms": 72.437,
+      "extent_ms": 0.58,
+      "doppler_hz": 2.78,
+      "bursts": 598,
+      "z": 6.7,
+      "snr_per_burst_db": -5.6,
+      "path_km": 21716,
+      "ground_range_km_if_backscatter": 10858,
+      "label": "backscatter/other"
+    },
+    {
+      "delay_ms": 73.568,
+      "extent_ms": 1.42,
+      "doppler_hz": 2.78,
+      "bursts": 598,
+      "z": 7.3,
+      "snr_per_burst_db": -5.2,
+      "path_km": 22055,
+      "ground_range_km_if_backscatter": 11028,
+      "label": "backscatter/other"
+    },
+    {
+      "delay_ms": 75.302,
+      "extent_ms": 1.25,
+      "doppler_hz": 0.0,
+      "bursts": 598,
+      "z": 7.3,
+      "snr_per_burst_db": -5.3,
+      "path_km": 22575,
+      "ground_range_km_if_backscatter": 11287,
+      "label": "backscatter/other"
+    },
+    {
+      "delay_ms": 76.807,
+      "extent_ms": 0.42,
+      "doppler_hz": -2.78,
+      "bursts": 598,
+      "z": 6.3,
+      "snr_per_burst_db": -5.9,
+      "path_km": 23026,
+      "ground_range_km_if_backscatter": 11513,
+      "label": "backscatter/other"
+    },
+    {
+      "delay_ms": 80.082,
+      "extent_ms": 1.75,
+      "doppler_hz": 0.0,
+      "bursts": 598,
+      "z": 7.4,
+      "snr_per_burst_db": -5.2,
+      "path_km": 24008,
+      "ground_range_km_if_backscatter": 12004,
+      "label": "backscatter/other"
+    },
+    {
+      "delay_ms": 91.964,
+      "extent_ms": 0.33,
+      "doppler_hz": -2.78,
+      "bursts": 598,
+      "z": 5.5,
+      "snr_per_burst_db": -6.5,
+      "path_km": 27570,
+      "ground_range_km_if_backscatter": 13785,
+      "label": "backscatter/other"
+    },
+    {
+      "delay_ms": 112.224,
+      "extent_ms": 0.17,
+      "doppler_hz": -2.78,
+      "bursts": 598,
+      "z": 5.3,
+      "snr_per_burst_db": -6.7,
+      "path_km": 33644,
+      "ground_range_km_if_backscatter": 16822,
+      "label": "backscatter/other"
+    },
+    {
+      "delay_ms": 126.566,
+      "extent_ms": 0.33,
+      "doppler_hz": -2.78,
+      "bursts": 598,
+      "z": 5.8,
+      "snr_per_burst_db": -6.3,
+      "path_km": 37944,
+      "ground_range_km_if_backscatter": 18972,
+      "label": "backscatter/other"
+    },
+    {
+      "delay_ms": 164.994,
+      "extent_ms": 1.75,
+      "doppler_hz": 0.0,
+      "bursts": 598,
+      "z": 49.9,
+      "snr_per_burst_db": 3.1,
+      "path_km": 49464,
+      "ground_range_km_if_backscatter": 24732,
+      "label": "backscatter/other"
+    },
+    {
+      "delay_ms": 224.192,
+      "extent_ms": 0.17,
+      "doppler_hz": 0.0,
+      "bursts": 598,
+      "z": 5.3,
+      "snr_per_burst_db": -6.7,
+      "path_km": 67211,
+      "ground_range_km_if_backscatter": 33606,
+      "label": "backscatter/other"
+    }
+  ],
+  "warnings": [
+    "edges mode with UNCALIBRATED latency (assumed = PTT lead): absolute delays may be off by several ms."
+  ],
+  "self_calibration": null,
+  "schedule": {
+    "code_bits": 7,
+    "chiprate": 1500.0,
+    "period_ms": 500.0,
+    "preset": "rtw",
+    "fs": 48000,
+    "tone": 1500.0,
+    "beta": 0.35,
+    "span": 8,
+    "taps": [
+      7,
+      6
+    ],
+    "sideband": "USB",
+    "ptt_lead_ms": 80.0,
+    "ptt_tail_ms": 10.0,
+    "n_bursts": 634,
+    "period_samples": 24000,
+    "first_burst_sample": 48000,
+    "burst_samples": 4320,
+    "code_lead_samples": 128,
+    "on_ms": 90.0,
+    "code_len": 127,
+    "wav": "rtw300.wav",
+    "band_hz": [
+      487.4999999999999,
+      2512.5
+    ],
+    "callsign": "F6EPY",
+    "skip": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      616,
+      617,
+      618,
+      619,
+      620,
+      621,
+      622,
+      623,
+      624,
+      625,
+      626,
+      627,
+      628,
+      629,
+      630,
+      631,
+      632,
+      633
+    ],
+    "id_events": [
+      [
+        48000,
+        400320
+      ],
+      [
+        14832000,
+        400320
+      ]
+    ],
+    "id_text": "DE F6EPY F6EPY",
+    "n_active": 598
+  }
+}

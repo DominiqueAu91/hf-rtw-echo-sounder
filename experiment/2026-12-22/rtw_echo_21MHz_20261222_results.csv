@@ -1,0 +1,5 @@
+recording,start_utc,azimuth_deg,bursts_used,rtw1_detected,delay_ms_latency_107ms_fitted,z,threshold_z,snr_per_burst_db,ul95_snr_per_burst_db,timing_drift_removed_us_per_s,drift_1sigma_us_per_s,residual_delay_scatter_ms,delay_referred_to_run_start_ms,rtw2_max_z,rtw2_threshold_z,rtw2_ul95_rel_rtw1_db,note
+20261222_133810Z,13:38:10,290,564,yes,137.95,70.7,5.3,5.2,,-0.92,0.12,0.05,138.10,3.8,5.3,-11.1,
+20261222_134920Z,13:49:20,200,598,no,,2.5,5.3,,-7.5,,,,,,,,"z = largest value in 136.5-139.5 ms, below threshold"
+20261222_135725Z,13:57:25,290,596,yes,137.84,97.7,5.3,6.3,,-1.06,0.11,0.04,138.01,2.8,5.3,-13.4,
+20261222_141714Z,14:17:14,300,2398,yes,137.41,139.6,5.1,4.8,,-1.12,0.02,0.04,138.10,2.2,5.1,-15.7,

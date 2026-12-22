@@ -1,0 +1,80 @@
+{
+  "code_bits": 7,
+  "chiprate": 1500.0,
+  "period_ms": 500.0,
+  "preset": "rtw",
+  "fs": 48000,
+  "tone": 1500.0,
+  "beta": 0.35,
+  "span": 8,
+  "taps": [
+    7,
+    6
+  ],
+  "sideband": "USB",
+  "ptt_lead_ms": 80.0,
+  "ptt_tail_ms": 10.0,
+  "n_bursts": 634,
+  "period_samples": 24000,
+  "first_burst_sample": 48000,
+  "burst_samples": 4320,
+  "code_lead_samples": 128,
+  "on_ms": 90.0,
+  "code_len": 127,
+  "wav": "rtw300.wav",
+  "band_hz": [
+    487.4999999999999,
+    2512.5
+  ],
+  "callsign": "F6EPY",
+  "skip": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    616,
+    617,
+    618,
+    619,
+    620,
+    621,
+    622,
+    623,
+    624,
+    625,
+    626,
+    627,
+    628,
+    629,
+    630,
+    631,
+    632,
+    633
+  ],
+  "id_events": [
+    [
+      48000,
+      400320
+    ],
+    [
+      14832000,
+      400320
+    ]
+  ],
+  "id_text": "DE F6EPY F6EPY",
+  "n_active": 598
+}

@@ -1,0 +1,110 @@
+{
+  "file": "HDSDR_20261222_134920Z_21180kHz_RF.wav",
+  "tref": "edges",
+  "bursts_fitted": 597,
+  "timing_residual_rms_ms": 0.29153997378811564,
+  "clock_drift_ppm": 2.3294931958961484,
+  "offset_hz": 1500.0,
+  "doppler_grid_hz": [
+    -2.7777777777777777,
+    0.0,
+    2.7777777777777777
+  ],
+  "pfa": 0.001,
+  "detections": [],
+  "warnings": [],
+  "control_max_z": 4.239707779074633,
+  "timing_uncalibrated": false,
+  "timing_drift_corrected_us_per_s": 0.0,
+  "drift_before_correction": null,
+  "drift": null,
+  "rtw2": null,
+  "coherent": {
+    "M": 8,
+    "cit_s": 4.0,
+    "blocks": 74,
+    "detections": [],
+    "res_hz": 0.25
+  },
+  "self_calibration": null,
+  "schedule": {
+    "code_bits": 7,
+    "chiprate": 1500.0,
+    "period_ms": 500.0,
+    "preset": "rtw",
+    "fs": 48000,
+    "tone": 1500.0,
+    "beta": 0.35,
+    "span": 8,
+    "taps": [
+      7,
+      6
+    ],
+    "sideband": "USB",
+    "ptt_lead_ms": 80.0,
+    "ptt_tail_ms": 10.0,
+    "n_bursts": 634,
+    "period_samples": 24000,
+    "first_burst_sample": 48000,
+    "burst_samples": 4320,
+    "code_lead_samples": 128,
+    "on_ms": 90.0,
+    "code_len": 127,
+    "wav": "rtw300.wav",
+    "band_hz": [
+      487.4999999999999,
+      2512.5
+    ],
+    "callsign": "F6EPY",
+    "skip": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      616,
+      617,
+      618,
+      619,
+      620,
+      621,
+      622,
+      623,
+      624,
+      625,
+      626,
+      627,
+      628,
+      629,
+      630,
+      631,
+      632,
+      633
+    ],
+    "id_events": [
+      [
+        48000,
+        400320
+      ],
+      [
+        14832000,
+        400320
+      ]
+    ],
+    "id_text": "DE F6EPY F6EPY",
+    "n_active": 598
+  }
+}

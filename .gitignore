@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+.pytest_cache/
+# generated audio and raw IQ recordings (too large for GitHub)
+*.wav
+*_ptt.csv
+rigctld.log
+gui_settings.json
+# rendered article
+article/index.html
+article/index_files/
+article/.quarto/

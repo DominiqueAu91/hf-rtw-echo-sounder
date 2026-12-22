@@ -1,0 +1,177 @@
+{
+  "file": "HDSDR_20261222_135725Z_21180kHz_RF.wav",
+  "tref": "edges",
+  "bursts_fitted": 595,
+  "timing_residual_rms_ms": 0.2901554734243793,
+  "clock_drift_ppm": 1.2966806339775871,
+  "offset_hz": 1500.0,
+  "doppler_grid_hz": [
+    -2.7777777777777777,
+    0.0,
+    2.7777777777777777
+  ],
+  "pfa": 0.001,
+  "detections": [
+    {
+      "delay_ms": 57.714,
+      "extent_ms": 0.17,
+      "control_z_local": 5.5,
+      "above_control": false,
+      "doppler_hz": -2.78,
+      "bursts": 558,
+      "z": 5.3,
+      "snr_per_burst_db": -6.2,
+      "path_km": 17302,
+      "ground_range_km_if_backscatter": 8651,
+      "label": "backscatter/other"
+    },
+    {
+      "delay_ms": 137.84,
+      "extent_ms": 1.83,
+      "control_z_local": 7.0,
+      "above_control": true,
+      "doppler_hz": 0.0,
+      "bursts": 596,
+      "z": 97.7,
+      "snr_per_burst_db": 6.3,
+      "path_km": 41323,
+      "ground_range_km_if_backscatter": 20662,
+      "label": "RTW1"
+    }
+  ],
+  "warnings": [],
+  "control_max_z": 9.659875353096858,
+  "timing_uncalibrated": false,
+  "timing_drift_corrected_us_per_s": -1.0577,
+  "drift_before_correction": {
+    "delay_ms": 137.847,
+    "slope_us_per_s": -1.0577,
+    "sigma_us_per_s": 0.1132,
+    "total_ms": -0.294,
+    "residual_ms": 0.037,
+    "blocks": 14,
+    "implied_doppler_hz": 22.4,
+    "echo_doppler_hz": 0.0,
+    "doppler_step_hz": 2.78,
+    "corrected": false
+  },
+  "drift": {
+    "delay_ms": 137.84,
+    "slope_us_per_s": 0.0498,
+    "sigma_us_per_s": 0.1169,
+    "total_ms": 0.014,
+    "residual_ms": 0.037,
+    "blocks": 14,
+    "implied_doppler_hz": 1.1,
+    "echo_doppler_hz": 0.0,
+    "doppler_step_hz": 2.78,
+    "corrected": true
+  },
+  "rtw2": {
+    "window_ms": [
+      271.8,
+      280.8
+    ],
+    "z_max": 2.8,
+    "z_threshold": 5.3,
+    "coherent_z_max": 3.6,
+    "ul_snr_per_burst_db": -7.1,
+    "ul_rel_rtw1_db": -13.4,
+    "detected": false,
+    "coherent_detected": []
+  },
+  "coherent": {
+    "M": 8,
+    "cit_s": 4.0,
+    "blocks": 74,
+    "detections": [
+      {
+        "delay_ms": 137.917,
+        "z": 43.7,
+        "doppler_hz": -1.0
+      }
+    ],
+    "res_hz": 0.25
+  },
+  "self_calibration": null,
+  "schedule": {
+    "code_bits": 7,
+    "chiprate": 1500.0,
+    "period_ms": 500.0,
+    "preset": "rtw",
+    "fs": 48000,
+    "tone": 1500.0,
+    "beta": 0.35,
+    "span": 8,
+    "taps": [
+      7,
+      6
+    ],
+    "sideband": "USB",
+    "ptt_lead_ms": 80.0,
+    "ptt_tail_ms": 10.0,
+    "n_bursts": 634,
+    "period_samples": 24000,
+    "first_burst_sample": 48000,
+    "burst_samples": 4320,
+    "code_lead_samples": 128,
+    "on_ms": 90.0,
+    "code_len": 127,
+    "wav": "rtw300.wav",
+    "band_hz": [
+      487.4999999999999,
+      2512.5
+    ],
+    "callsign": "F6EPY",
+    "skip": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      616,
+      617,
+      618,
+      619,
+      620,
+      621,
+      622,
+      623,
+      624,
+      625,
+      626,
+      627,
+      628,
+      629,
+      630,
+      631,
+      632,
+      633
+    ],
+    "id_events": [
+      [
+        48000,
+        400320
+      ],
+      [
+        14832000,
+        400320
+      ]
+    ],
+    "id_text": "DE F6EPY F6EPY",
+    "n_active": 598
+  }
+}

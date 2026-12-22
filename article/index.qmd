@@ -1,0 +1,188 @@
+---
+title: "Hearing my own signal after a trip around the world"
+subtitle: "A coded echo experiment on 21 MHz with an ordinary amateur station"
+author: "F6EPY"
+date: 2026-12-22
+lang: en
+categories: [ham radio, propagation, signal processing]
+description: "Short coded bursts sent from France on 15 m came back about 0.14 second later, after one lap of the Earth. How it was done, what it proves, what it does not, and how to repeat it."
+image: images/map.png
+bibliography: references.bib
+link-citations: true
+# The address of the code is written here only; the text picks it up from this line.
+repo: https://github.com/DominiqueAu91/hf-rtw-echo-sounder
+format:
+  html:
+    toc: true
+    fig-cap-location: bottom
+---
+
+On the afternoon of 22 December 2026 I sent short bursts on 21.180 MHz, 90 W peak into a three-element beam, and listened
+between them. About 0.14 second after each burst, a very weak copy of it came back. That is the time a radio wave needs
+to go once around the Earth.
+
+The echo was there with the antenna at 290°, was no longer detected with the antenna at 200°, and returned when I went
+back to 290°. This article explains the station, the method and the results. All the code and the processed data are
+[on GitHub]({{< meta repo >}}), so you can check them or try it yourself.
+
+## An old phenomenon
+
+Round-the-world echoes have been known for a long time. In November 1944, pulses sent every half second near Berlin on about
+19.9 MHz were recorded there and in Denmark: successive laps were about 0.138 s apart [@hess1952]. In 1957 a signal near
+37 MHz was reported to arrive about 140 ms after the direct one, most persistently when its path ran close to the twilight
+zone [@luscombe1957]. The most complete study I found is a 1963 Stanford report made with pulses of tens of kilowatts [@fenwick1963].
+More recently, IK3XTV analyzed echoes of amateur CW signals received on 10 and 15 m [@egano2017].
+
+Many operators have heard this effect as a hollow sound on strong DX signals. The aim here was different: to detect *my own*
+signal with a modest station, using a method with a known risk of false alarm.
+
+## Why 138 ms and not 133?
+
+The Earth's circumference is about 40 000 km. At the speed of light, one lap at ground level would take 133.5 ms. But a
+short wave does not follow the ground. It travels between the ground and the ionosphere, a few hundred kilometres up, so its
+path is a few percent longer. Published values lie around 137 to 140 ms.
+
+## The station
+
+| Item | What was used |
+|---|---|
+| Transceiver | Icom IC-7610, USB data mode, dial on 21.180 MHz |
+| Power | 90 W peak; about 35 W average during a burst (calculated, not measured) |
+| Antenna | 3-element SteppIR beam in **bidirectional** mode |
+| Receiver | the same IC-7610, whose IQ output (the raw digitized band) was recorded with HDSDR |
+| Control | a PC playing the audio and switching transmit/receive through Hamlib |
+
+: {tbl-colwidths="[22,78]"}
+
+The bidirectional mode matters. A signal that leaves towards 290° and goes all the way round comes back *from the opposite side*, from
+110°. A normal beam pointing at 290° would transmit well but be nearly deaf to the returning signal. In bidirectional mode
+the antenna works in both directions, for transmitting and for receiving.
+
+![The path at 290° (solid) runs close to the day/night boundary. The arrows show one direction of travel; the antenna also radiated the other way round the same circle. The path at 200° (dashed) was the control.](images/map.png){#fig-map fig-alt="World map with the night side shaded and two great circles through France. The one leaving at 290 degrees follows the day-night boundary; the one leaving at 200 degrees crosses Africa's west coast, Antarctica and Siberia."}
+
+## The method
+
+### Transmit, then listen
+
+The transceiver cannot receive while it transmits. So the PC sends a burst of 90 ms, switches to receive, and listens until the
+next burst, half a second later. An echo that takes 138 ms arrives when the receiver is ready.
+
+![Timing of one cycle. In the grey periods the station transmits or switches, and the recording is not used.](images/timing.png){#fig-timing fig-alt="Timeline: a 90 millisecond burst, an echo of the first lap starting at about 138 milliseconds, a possible second lap at about 276 milliseconds, next burst at 500 milliseconds."}
+
+The price is a blind zone: any echo shorter than about 55 ms is hidden. That excludes ordinary backscatter, but not round-the-world echoes.
+
+### A code instead of a beep
+
+A short beep is easy to locate in time but carries little energy. A long beep carries more energy, but its time of arrival is
+blurred. A code avoids the dilemma, and radars and GPS use the same trick.
+
+Each burst contains 127 "chips": the phase of the signal is either kept (+1) or reversed (−1) every 0.67 ms, following a fixed sequence that
+looks random. The computer slides a copy of this sequence along the recording and measures how well both match. When the two
+are aligned, all 127 chips add up. If they are shifted by even one chip, they nearly cancel.
+
+![Left: beginning of the code. Right: a plain tone of the same length matches over a wide range of delays, while the code matches at one delay only.](images/code.png){#fig-code fig-alt="Left, a sequence of plus and minus ones. Right, a broad triangle for a plain tone and a very narrow spike for the code."}
+
+The result is the energy of a 90 ms burst with a time resolution of about 0.7 ms.
+
+### Adding hundreds of bursts
+
+The echo was weak. During a burst it was on average about 15 dB *below* the noise in the same bandwidth (calculated from the results below).
+Decoding brings it about 5 dB above the noise. The program then adds the results of all the bursts of a run, about 600 in five
+minutes. The noise averages out, the echo stays.
+
+### How not to fool oneself
+
+With enough patience one can find a "signal" in any noise. Three safeguards were used:
+
+1. **A threshold fixed by statistics.** For pure noise, the chance of a single false detection anywhere in a whole run is set to 1 in 1000.
+2. **Wrong codes.** The recording is also searched for four codes that were *never transmitted*. They show what noise and
+   interference alone can produce.
+3. **Turning the antenna.** If the peak came from the software, the PC or the radio itself, it would not care where the antenna points.
+
+## The results
+
+The strength of an echo is given as a score *z*: how far it stands above the average noise, in units of the usual
+noise fluctuation (standard deviations). The detection threshold is at about 5.
+
+![(a) to (c): the same measurement at 290°, 200°, then 290° again. Blue: transmitted code. Grey: highest score of four codes that were not transmitted. Dashed: detection threshold. (d): search for the second lap in a 20-minute run. RTW1 and RTW2 ("round the world") are the first and second laps.](images/results.png){#fig-results fig-alt="Three graphs of detection score against delay. A single sharp peak near 138 milliseconds appears at 290 degrees, is not visible at 200 degrees, and returns at 290 degrees. A fourth graph shows no peak in the window expected for the second lap."}
+
+| Start (UTC) | Antenna | Bursts used | Echo | Score *z* | Strength after decoding, per burst |
+|---|---|---|---|---|---|
+| 13:38 | 290° | 564 | **detected** | 71 | 5.2 dB above noise |
+| 13:49 | 200° | 598 | not detected | 2.5 | more than 7.5 dB below noise (95 % confidence) |
+| 13:57 | 290° | 596 | **detected** | 98 | 6.3 dB above noise |
+| 14:17, 20 min | 300° | 2398 | **detected** | 140 | 4.8 dB above noise |
+
+: The four runs. The threshold is 5.3 for the first three and 5.1 for the last. {#tbl-results}
+
+**One sharp peak, where it should be.** At 290° a single echo stands out, at a displayed delay of about 138 ms. It is only
+about as wide as the code allows, as expected from one dominant path rather than a diffuse scatter.
+
+**The antenna decides.** At 200° the echo is not detected: it is at least 12.7 dB weaker than in the run before, that is, about 19 times
+weaker in power. Eight minutes later, back at 290°, it had returned. An artefact inside the PC or the radio would not follow the antenna in this way.
+
+**The direction makes sense.** The Stanford study predicts the best azimuth at 90° from the direction of the Sun: that circle
+stays as far as possible from the point where the Sun is overhead, and where absorption is strongest. The report found good agreement in
+winter daytime [@fenwick1963]. For the centre of France this rule gives 296° at 13:38 UTC and 304° at 14:17, so 290° and 300° were
+within 10° of it. The path then lies close to the day/night boundary (@fig-map). The same report warns, however, that such echoes are *not*
+confined to this twilight zone, contrary to an older belief.
+
+**No second lap.** A wave can go round twice. In the 20-minute run, the longest, nothing was found near 276 ms: a second lap was at least 15.7 dB weaker
+than the first (95 % confidence). That is no surprise: at Stanford the second lap was always 15 to 20 dB or more below the first [@fenwick1963].
+
+## What this does not prove
+
+**The 138 ms is not an independent measurement.** The recording goes silent when the radio switches to transmit, and this
+silence is my only time mark. The code leaves the antenna a little later, after a delay due to the sound card, the software and the radio. I could not measure it separately. I obtained 107 ms by *assuming*
+that the first echo was exactly one lap. The delay axis of the figure therefore agrees with 138 ms by construction.
+
+What supports the round-the-world reading is the combination: a sharp echo with the right code, present in three runs, tied to the antenna direction,
+in the direction predicted, and strong enough to rule out chance. A direct proof of the delay would need either a second lap, since the
+interval between two laps does not depend on the station's own delay, or a second receiver with a known delay.
+
+**A clock drift was corrected.** During the long run the delay slid by about 1 µs every second. If the path had really shortened at that rate, the echo would have been
+shifted by about 24 Hz by the Doppler effect, and it was not. The drift therefore comes from the equipment, probably from two clocks, that of the
+PC and that of the sound card, running at slightly different speeds. I removed it using the echo itself. That sharpens the peak but does not create it.
+
+**"Not detected" is not "absent".** A weaker echo may well have existed at 200°, below what this method can see.
+
+**The waterfall is not evidence.** HDSDR's waterfall showed faint dashes at the rhythm of the bursts, and it was tempting to call them the echo. But
+weaker dashes were also visible at 200°, where no echo was detected, and the decoded echo should be too weak to see by eye. Part of
+what the waterfall showed was therefore something else, and I do not use it as proof.
+
+**One afternoon, one band, one station.** These results say nothing yet about how often this works.
+
+## Try it yourself
+
+Everything is in the repository [**hf-rtw-echo-sounder**]({{< meta repo >}}):
+
+- [the replication guide]({{< meta repo >}}/blob/main/docs/REPLICATE.md), step by step, from installation to the antenna test;
+- [the software]({{< meta repo >}}/tree/main/kit), in Python, with a graphical interface;
+- [the data of this experiment]({{< meta repo >}}/tree/main/experiment/2026-12-22), and the script that recomputes the table and the figure.
+
+You can start without a radio: a simulator produces artificial recordings, with or without an echo, and the analyzer processes them like real ones.
+
+Before you transmit, a few points deserve attention:
+
+- **Rules and courtesy.** The signal is 2 kHz wide. Check your licence conditions and band plan, listen first, stay at the controls and stop if the
+  frequency is needed. The software sends your callsign in CW and refuses to transmit without one.
+- **Your transmitter.** It sends power 18 % of the time and is keyed about 36 % of the time. Start with five minutes and moderate power. The
+  relays switch twice per second, about 7200 cycles per hour, so keep sessions short. I stopped after the 20-minute run to spare mine.
+- **Your own delay.** The 107 ms is valid for my station only. Yours will differ, and the guide explains how to handle it.
+- **Other radios.** Only the IC-7610 under Windows was used on the air. The software also has modes for shorter echoes, sea echoes and remote receivers, but
+  those have been tested in simulation only.
+
+The raw recordings are too large for GitHub and are not published there. The processed data are enough to check the figure and the table, but not to re-run the detection.
+
+If you try it, please [open an issue]({{< meta repo >}}/issues) with your results, including negative ones. A test with a second receiver, or from
+another latitude, would be especially useful.
+
+## Licence and credits
+
+Code under the MIT licence; text, figures and data under CC BY 4.0. The software and this article were prepared with the help of an AI assistant (Claude).
+Coastlines: Natural Earth.
+
+## References
+
+::: {#refs}
+:::
