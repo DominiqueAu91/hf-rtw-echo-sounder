@@ -1,6 +1,6 @@
 # Experiment of 22 December 2026, 21.180 MHz
 
-Station: F6EPY, France. IC-7610, 90 W peak (about 35 W average during a burst, calculated from the ideal
+Station: Dominique Auprince F6EPY, France. IC-7610, 90 W peak (about 35 W average during a burst, calculated from the ideal
 waveform, not measured), 3-element SteppIR in bidirectional mode, half duplex. Dial 21.180 MHz USB, signal
 between 21 180.5 and 21 182.5 kHz. HDSDR recorded the IQ output of the transceiver.
 

@@ -5,7 +5,7 @@ coming back about 0.14 s later after a full trip around the Earth.
 
 ![Detection at 290°, none at 200°, detection again at 290°](experiment/2026-12-22/rtw_echo_21MHz_20261222.png)
 
-This repository holds everything behind the experiment made by F6EPY (France) on 22 December 2026 on
+This repository holds everything behind the experiment made by Dominique Auprince F6EPY (France) on 22 December 2026 on
 21.180 MHz: the software, the processed measurements, the scripts that draw the figures, and the article.
 
 - **Read the story:** [`article/index.qmd`](article/index.qmd), written for radio amateurs, no signal-processing background needed.
@@ -63,8 +63,8 @@ python tests/test_kit.py        # about one minute
 
 ## Licence
 
-Code (`*.py`): [MIT](LICENSE). Text, figures and data: [CC BY 4.0](LICENSE-CC-BY-4.0.txt), credit "F6EPY".
+Code (`*.py`): [MIT](LICENSE). Text, figures and data: [CC BY 4.0](LICENSE-CC-BY-4.0.txt), credit "Dominique Auprince F6EPY".
 Coastlines in `article/data/`: Natural Earth, public domain.
 
 The software and texts were written with the help of an AI assistant (Claude); the station, the
-transmissions and the observations are F6EPY's.
+transmissions and the observations are those of Dominique Auprince F6EPY.

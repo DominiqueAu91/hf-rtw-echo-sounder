@@ -1,7 +1,7 @@
 ---
 title: "Hearing my own signal after a trip around the world"
 subtitle: "A coded echo experiment on 21 MHz with an ordinary amateur station"
-author: "F6EPY"
+author: "Dominique Auprince F6EPY"
 date: 2026-12-22
 lang: en
 categories: [ham radio, propagation, signal processing]
