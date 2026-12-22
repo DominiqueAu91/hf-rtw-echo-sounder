@@ -31,7 +31,8 @@ Round-the-world echoes have been known for a long time. In November 1944, pulses
 19.9 MHz were recorded there and in Denmark: successive laps were about 0.138 s apart [@hess1952]. In 1957 a signal near
 37 MHz was reported to arrive about 140 ms after the direct one, most persistently when its path ran close to the twilight
 zone [@luscombe1957]. The most complete study I found is a 1963 Stanford report made with pulses of tens of kilowatts [@fenwick1963].
-More recently, IK3XTV analyzed echoes of amateur CW signals received on 10 and 15 m [@egano2017].
+More recently, IK3XTV analyzed echoes of amateur CW signals received on 10 and 15 m
+([PDF](https://www.qsl.net/ik3xtv/ARCHIVIO/QEX%20JanFeb%202017%20Article%20%20a%20study%20of%20long%20path%20echoes.pdf)) [@egano2017].
 
 Many operators have heard this effect as a hollow sound on strong DX signals. The aim here was different: to detect *my own*
 signal with a modest station, using a method with a known risk of false alarm.
