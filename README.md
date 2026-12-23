@@ -9,7 +9,7 @@ This repository holds everything behind the experiment made by Dominique Auprinc
 21.180 MHz: the software, the processed measurements, the scripts that draw the figures, and the article.
 
 - **Read the story:** [`article/index.qmd`](article/index.qmd), written for radio amateurs, no signal-processing background needed.
-- **Repeat it:** [`docs/REPLICATE.md`](docs/REPLICATE.md), step by step, starting with a test that needs no radio.
+- **Repeat it:** [`docs/REPLICATE.md`](docs/REPLICATE.md), step by step: a test that needs no radio, the Icom USB drivers and HDSDR, then the experiment.
 - **Check the numbers:** [`experiment/2026-12-22/`](experiment/2026-12-22/), data files and the script that recomputes the table and figure.
 
 ## Result in short

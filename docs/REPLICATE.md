@@ -29,18 +29,59 @@ antenna if possible. The kit was used on the air with an Icom IC-7610 under Wind
    ```
 
    Four lines starting with `ok` mean that the software works, simulated echo included.
-4. Install [Hamlib](https://github.com/Hamlib/Hamlib/releases) (for `rigctld`, which keys the rig) and
-   [HDSDR](https://www.hdsdr.de/) with the plug-in for your receiver.
+4. Install [Hamlib](https://github.com/Hamlib/Hamlib/releases). It provides `rigctld`, which keys the rig.
+
+### Drivers and HDSDR for the IC-7610
+
+The IC-7610 needs **two USB cables and two different drivers**:
+
+| Rear port | Carries | Driver |
+|---|---|---|
+| [USB 1] | transmit audio and rig control (COM ports) | [Icom USB Driver](https://www.icomjapan.com/support/firmware_driver/1974/), version 1.30 |
+| [USB 2] (USB 3.0, blue) | the received IQ signal | [USB I/Q Package for HDSDR](https://www.icomjapan.com/support/firmware_driver/1956/), version 1.00 |
+
+Versions are those on Icom's site in December 2026. Take the driver pages that name the IC-7610: Icom's newer USB drivers are for other
+models.
+
+**Leave both USB cables unplugged until step 5.** The drivers must be installed first.
+
+1. Check the radio's firmware. The [USB 2] port needs version 1.20 or later;
+   [Icom's firmware page](https://www.icomjapan.com/support/firmware_driver/?keyword=7610&open=tab2&type=5#download_result) has the updates.
+2. Install the **Icom USB Driver**, following its [installation guide](https://www.icomjapan.com/support/manual/1768/).
+3. Install **[HDSDR](https://www.hdsdr.de/)**. Do not start it yet.
+4. Install the **USB I/Q Package for HDSDR**: unzip it and run `setup64.exe` (`setup32.exe` on 32-bit Windows), and accept the
+   Windows driver prompt. It installs the IQ driver and `ExtIO_IC7610.dll`, the file that lets HDSDR talk to the radio. This
+   file must be in HDSDR's own folder, so if you installed HDSDR elsewhere than the default, give that folder to the installer.
+   Icom's [guide](https://www.icomjapan.com/support/manual/1787/) shows each screen.
+5. Turn the radio **off**, connect both cables directly to the PC (no hub; a USB 3.0 port and a short USB 3.0 cable for [USB 2]), then
+   turn it on.
+6. Open the Windows Device Manager and check:
+   - under *Universal Serial Bus controllers*: **IC-7610 I/Q OUT Port**. If it is missing, reinstall the I/Q package;
+   - under *Ports (COM & LPT)*: the radio's COM ports. Note their numbers, one of them is used in section 3;
+   - under *Sound* / *Audio*: a **USB Audio CODEC** output. That is where the bursts are sent.
+
+Icom lists Windows 7, 8.1 and 10 for the I/Q package. With another receiver, use the ExtIO file named on
+[HDSDR's hardware page](https://www.hdsdr.de/hardware.html).
+
+### HDSDR settings
+
+1. Start HDSDR and select the IC-7610 as input. The *ExtIO* button opens *IC-7610 I/Q Settings*.
+2. Choose the MAIN receiver and set the **sampling rate to 30 kHz**. The default, 1.92 MHz, is far more than needed: a 5-minute
+   recording would take about 2.3 GB instead of 36 MB, and the analyzer would probably run out of memory.
+3. Set the **LO** frequency to the rig's dial frequency (21 180.000 kHz here) and keep it there for the whole recording. The analyzer
+   needs this value (`--lo_hz`).
+4. In the recording options, select **RF** and WAV. The *RF* recording contains the IQ signal; an *AF* recording is only audio and
+   cannot be used.
 
 ## 3. Set the rig (IC-7610)
 
 - Data mode USB-D1, modulation input for DATA = USB.
 - Speech processor and transmit equaliser off, noise blanker and noise reduction off.
 - Adjust the audio level so that the ALC barely moves: ALC distorts the code.
-- Close any other program using the rig's serial port.
+- Close any other program using the rig's serial port (logging software, remote control).
 
 ```powershell
-rigctld -m 3078 -r COM10 -s 19200        # 3078 = IC-7610; use your own port and speed
+rigctld -m 3078 -r COM10 -s 19200        # 3078 = IC-7610; use your own COM port and the CI-V speed set in the radio
 ```
 
 `python kit\gui.py` opens a window for the same steps; button **0** reads and sets these items.
