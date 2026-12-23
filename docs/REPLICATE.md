@@ -60,13 +60,13 @@ models.
    - under *Ports (COM & LPT)*: the radio's COM ports. Note their numbers, one of them is used in section 3;
    - under *Sound* / *Audio*: a **USB Audio CODEC** output. That is where the bursts are sent.
 
-Icom lists Windows 7, 8.1 and 10 for the I/Q package. With another receiver, use the ExtIO file named on
+Icom lists Windows 7, 8.1 and 10 for the I/Q package. **It also works under Windows 11**, which was used for this experiment. With another receiver, use the ExtIO file named on
 [HDSDR's hardware page](https://www.hdsdr.de/hardware.html).
 
 ### HDSDR settings
 
 1. Start HDSDR and select the IC-7610 as input. The *ExtIO* button opens *IC-7610 I/Q Settings*.
-2. Choose the MAIN receiver and set the **sampling rate to 30 kHz**. The default, 1.92 MHz, is far more than needed: a 5-minute
+2. Choose the MAIN receiver and set the **sampling rate to 30 kHz**, as in this experiment. The default, 1.92 MHz, is far more than needed: a 5-minute
    recording would take about 2.3 GB instead of 36 MB, and the analyzer would probably run out of memory.
 3. Set the **LO** frequency to the rig's dial frequency (21 180.000 kHz here) and keep it there for the whole recording. The analyzer
    needs this value (`--lo_hz`).
