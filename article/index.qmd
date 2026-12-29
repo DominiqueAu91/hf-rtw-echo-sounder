@@ -27,8 +27,8 @@ back to 290°. This article explains the station, the method and the results. Al
 
 ## An old phenomenon
 
-Round-the-world echoes have been known for a long time. In November 1944, pulses sent every half second near Berlin on about
-19.9 MHz were recorded there and in Denmark: successive laps were about 0.138 s apart [@hess1952]. In 1957 a signal near
+Round-the-world echoes have been known for a long time [@hess1946; @hess1947]. In November 1944, pulses sent every half second near Berlin on about
+19.9 MHz were recorded there and in Denmark: successive laps were about 0.138 s apart [@hess1946; @hess1952]. In 1957 a signal near
 37 MHz was reported to arrive about 140 ms after the direct one, most persistently when its path ran close to the twilight
 zone [@luscombe1957]. The most complete study I found is a 1963 Stanford report made with pulses of tens of kilowatts [@fenwick1963].
 More recently, IK3XTV analyzed echoes of amateur CW signals received on 10 and 15 m
