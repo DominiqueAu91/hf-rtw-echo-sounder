@@ -1,0 +1,7 @@
+time_utc_approx,recording_start_utc,antenna_mode,heading_deg,heading_status,bursts,echo,delay_displayed_ms,z,threshold_z,snr_per_burst_db,rtw2_limit95_db_rel_rtw1
+10:25,,bidirectional,80,confirmed,238,detected,138.83,55,5.5,5.6,-10.5
+10:30,,bidirectional,170,confirmed,238,not detected,,,5.5,,
+10:35,,bidirectional,80,confirmed,238,detected,138.92,51,5.5,5.4,-10.7
+11:35,,bidirectional,85,planned,238,detected,139.33,69,5.5,6.6,-13.1
+11:40,,unidirectional,85,planned,238,detected,139.24,22.3,5.5,1.7,-7.9
+11:46,11:46:26,bidirectional,88,planned,2398,detected,139.2,355,5.1,8.7,-20.0

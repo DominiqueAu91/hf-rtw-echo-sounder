@@ -20,7 +20,6 @@ import prn_common as pc  # noqa: E402
 OUT = HERE / "images"
 BLUE, RED, NOTE, GREY = "#1F5FA8", "#C2410C", "#555555", "#A3A3A3"
 LAT, LON = 47.0, 2.0                      # centre of France, not the station
-T_MAP = datetime(2026, 12, 22, 13, 57)
 plt.rcParams.update({"font.family": "sans-serif", "font.sans-serif": ["Arial", "Helvetica", "Liberation Sans", "DejaVu Sans"],
                      "font.size": 9, "axes.titlesize": 10, "axes.labelsize": 10, "xtick.labelsize": 9,
                      "ytick.labelsize": 9, "legend.fontsize": 9, "legend.frameon": False, "axes.titlelocation": "left",
@@ -50,7 +49,8 @@ def great_circle(lat, lon, az, d):
     return np.degrees(la), (np.degrees(lo) + 180) % 360 - 180
 
 
-def fig_map():
+def fig_map(t, az_on, az_off, arrows, name, lab_on, lab_off, xy_france):
+    """One lap map: az_on (echo detected, solid) and az_off (not detected, dashed), night side at time t."""
     fig, ax = plt.subplots(figsize=(7.2, 4.3))
     fig.subplots_adjust(left=0.02, right=0.98, top=0.90, bottom=0.10)
     for f in json.loads((HERE / "data" / "ne_110m_land.geojson").read_text())["features"]:
@@ -59,7 +59,7 @@ def fig_map():
             xy = np.array(poly[0])
             ax.fill(xy[:, 0], xy[:, 1], color="#D9D5CB", lw=0, zorder=1)
     lo, la = np.meshgrid(np.arange(-180, 181, 1.0), np.arange(-90, 91, 1.0))
-    el = sun(T_MAP, la, lo)[1]
+    el = sun(t, la, lo)[1]
     ax.contourf(lo, la, el, levels=[-90, 0], colors=["#1B2A49"], alpha=0.28, zorder=2)
 
     def circle(az, **kw):
@@ -68,25 +68,25 @@ def fig_map():
         cut = np.flatnonzero(np.abs(np.diff(x)) > 180) + 1
         ax.plot(np.insert(x, cut, np.nan), np.insert(y, cut, np.nan), **kw)
 
-    circle(290, color=BLUE, lw=2.2, zorder=4)
-    circle(200, color=RED, lw=1.4, ls=(0, (4, 2)), zorder=3)
-    for d in (45, 150, 235, 320):                             # direction of travel
-        (y0, y1), (x0, x1) = great_circle(LAT, LON, 290, np.array([d, d + 1.0]))
+    circle(az_on, color=BLUE, lw=2.2, zorder=4)
+    circle(az_off, color=RED, lw=1.4, ls=(0, (4, 2)), zorder=3)
+    for d in arrows:                             # direction of travel
+        (y0, y1), (x0, x1) = great_circle(LAT, LON, az_on, np.array([d, d + 1.0]))
         ax.annotate("", (x1, y1), (x0, y0), zorder=5, arrowprops=dict(arrowstyle="-|>", color=BLUE, lw=0, mutation_scale=16))
     ax.plot(LON, LAT, "o", ms=7, mfc="white", mec="black", zorder=6)
-    ax.annotate("France", (LON, LAT), xytext=(-42, 13), textcoords="offset points", zorder=7,
+    ax.annotate("France", (LON, LAT), xytext=xy_france, textcoords="offset points", zorder=7,
                 bbox=dict(fc="white", ec="none", alpha=0.85, pad=1.5))
     box = dict(fc="white", ec="none", alpha=0.85, pad=1.5)
-    ax.text(-128, -52, "290°: echo detected", color=BLUE, bbox=box, zorder=7)
-    ax.text(-46, -80, "200°: not detected", color=RED, bbox=box, zorder=7)
+    ax.text(*lab_on, f"{az_on}°: echo detected", color=BLUE, bbox=box, zorder=7)
+    ax.text(*lab_off, f"{az_off}°: not detected", color=RED, bbox=box, zorder=7)
     ax.text(178, 82, "shaded: night", color="#1B2A49", ha="right", va="top", bbox=box, zorder=7)
     ax.set(xlim=(-180, 180), ylim=(-90, 90), xticks=[], yticks=[], aspect="equal",
-           title="The way round: great circles leaving France at 290° and 200°, 13:57 UTC")
+           title=f"The way round: great circles leaving France at {az_on}° and {az_off}°, {t:%H:%M} UTC")
     for s in ax.spines.values():
         s.set_visible(True); s.set_linewidth(0.5)
     ax.text(0, -0.03, "Computed for the centre of France (47° N, 2° E). Coastlines: Natural Earth.",
             transform=ax.transAxes, va="top", color=NOTE)
-    fig.savefig(OUT / "map.png")
+    fig.savefig(OUT / name)
 
 
 def fig_timing():
@@ -132,5 +132,7 @@ def fig_code():
 
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
-    for f in (fig_map, fig_timing, fig_code):
-        f()
+    fig_map(datetime(2026, 12, 22, 13, 57), 290, 200, (45, 150, 235, 320), "map.png", (-128, -52), (-46, -80), (-42, 13))
+    fig_map(datetime(2026, 12, 31, 10, 30), 80, 170, (40, 130, 215, 305), "map2.png", (60, -40), (-150, 40), (-42, 13))
+    fig_timing()
+    fig_code()
