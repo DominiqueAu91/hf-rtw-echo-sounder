@@ -1,4 +1,4 @@
-# Software reference (kit 3.6)
+# Software reference (kit 3.7)
 
 Half-duplex HF echo sounder for an IC-7610 (or another rig driven by Hamlib) and an IQ recorder such as HDSDR.
 To repeat the experiment, start with [`docs/REPLICATE.md`](../docs/REPLICATE.md). This page describes the options.
@@ -36,7 +36,8 @@ python analyze.py <hdsdr>_RF.wav --schedule rtw.json --dial_hz 28074000 --lo_hz 
 ```
 
 Outputs: `_echoes.png` (integrated delay profile + delay/time map), `_timing.png`,
-`_detections.csv`, `_profile.csv`, `_report.json`.
+`_detections.csv`, `_profile.csv`, `_report.json`, and if an echo is detected `_strength.png` and `_strength.csv`
+(echo strength versus time, block length `--block_s`).
 
 ## Presets
 
@@ -93,6 +94,10 @@ offset, time reference). Plot tabs, each with zoom/pan:
 * *Burst period*: average of all periods before correlation.
 * *Echoes*: integrated delay profile with the false-alarm threshold.
 * *Delay–time*: echo strength versus recording time.
+* *Strength*: SNR per burst of the main echo (RTW1 if detected, else the strongest) in blocks of *Map block* seconds,
+  in dB, against UTC. The lower panel separates the echo level from the noise level, so that a rise in noise is not
+  taken for fading. UTC comes from the HDSDR file name (`HDSDR_yyyymmdd_hhmmssZ_...`); renamed files get a time in seconds.
+  The *Delay–time* colours saturate at z = 6: read fading here, not there.
 * *Timing*: burst timing fit residuals and clock drift.
 
 *Save results* writes the same PNG/CSV/JSON files as `analyze.py`.

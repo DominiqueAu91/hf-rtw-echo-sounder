@@ -46,7 +46,7 @@ class PlotTab:
 class App:
     def __init__(self, root):
         self.root = root
-        root.title("HF Backscatter & RTW echo lab — kit v3.6")
+        root.title("HF Backscatter & RTW echo lab — kit v3.7")
         h = min(900, root.winfo_screenheight() - 80)
         root.geometry(f"1350x{h}")
         self.q = queue.Queue()
@@ -72,12 +72,12 @@ class App:
 
         nb = ttk.Notebook(right); nb.pack(fill="both", expand=True)
         self.tabs = {k: PlotTab(nb, k) for k in
-                     ["Burst", "Signal", "Spectrum", "Burst period", "Echoes", "Delay–time", "Range–Doppler", "Timing"]}
+                     ["Burst", "Signal", "Spectrum", "Burst period", "Echoes", "Delay–time", "Strength", "Range–Doppler", "Timing"]}
         self.nb = nb
         self._load_settings()
         # mixed old/new files are the usual cause of "nothing happens"
         missing = [n for n, ok in [("make_bursts.py (preset sea)", "sea" in getattr(mb, "PRESETS", {})),
-                                   ("analyze.py (range-Doppler)", hasattr(an, "plot_rd"))] if not ok]
+                                   ("analyze.py (echo strength)", hasattr(an, "plot_strength"))] if not ok]
         if missing:
             self.log("WARNING: old file(s) next to gui.py: " + ", ".join(missing) + ". Copy ALL .py files of the kit.")
         self.log(f"kit folder: {os.path.dirname(os.path.abspath(__file__))}")
@@ -433,6 +433,7 @@ class App:
                          + ("  [UNCALIBRATED timing]" if r["warnings"] else ""), fontsize=9)
         self.tabs["Echoes"].draw(echo)
         self.tabs["Delay–time"].draw(lambda fig: an.plot_heat(fig.subplots(), r, fig))
+        self.tabs["Strength"].draw(lambda fig: an.plot_strength(fig, r))
         self.tabs["Timing"].draw(lambda fig: an.plot_timing(fig.subplots(), r, fig))
         self.tabs["Range–Doppler"].draw(lambda fig: an.plot_rd(fig, r))
         self.nb.select(self.tabs["Range–Doppler" if r.get("rd") else "Echoes"].frame)
@@ -524,7 +525,8 @@ class App:
             messagebox.showinfo("Save", "Run an analysis first."); return
         out = os.path.splitext(self.result_wav)[0]
         an.write_outputs(self.result, out)
-        self.log(f"saved {out}_echoes.png, _timing.png, _detections.csv, _profile.csv, _report.json")
+        self.log(f"saved {out}_echoes.png, _timing.png, _detections.csv, _profile.csv, _report.json"
+                 + (", _strength.png, _strength.csv" if self.result.get("strength") else ""))
 
     def _close(self):
         """Closing the main window: stop any TX/test (their threads send T 0), then T 0 once more,
