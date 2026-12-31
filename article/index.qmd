@@ -151,7 +151,7 @@ than the first (95 % confidence). That is no surprise: at Stanford the second la
 Nine days later I started in the late morning instead of the afternoon. The Sun was then in another part of the sky, so the best path had to be another one: the rule
 of 90° from the Sun gives 67° at 10:19 UTC, 85° at 11:34 and 88° at 11:46. I chose 85° and kept it for the whole session, except for the control. In bidirectional mode this also means 265°.
 
-![Second day. (a) to (c): the same measurement at 85°, 175°, then 85° again. (d): search for the second lap in the 20-minute run. Same colours as in @fig-results.](images/results2.png){#fig-results2 fig-alt="Three graphs of detection score against delay. A single sharp peak near 139 milliseconds appears at 85 degrees, is not visible at 175 degrees, and returns at 85 degrees. A fourth graph shows no peak in the window expected for the second lap."}
+![Second day. (a) to (c): the same measurement at 85°, 175°, then 85° again. (d): the antenna at 85° in one-direction mode; on the right, compared with the run in both directions made five minutes before (dotted). (e): search for the second lap in the 20-minute run. Same colours as in @fig-results.](images/results2.png){#fig-results2 fig-alt="Three graphs of detection score against delay. A single sharp peak near 139 milliseconds appears at 85 degrees, is not visible at 175 degrees, and returns at 85 degrees. In one-direction mode the peak is about three times lower. A last graph shows no peak in the window expected for the second lap."}
 
 | Start (UTC) | Antenna | Bursts used | Echo | Score *z* | Strength after decoding, per burst |
 |---|---|---|---|---|---|
@@ -170,7 +170,7 @@ of 90° from the Sun gives 67° at 10:19 UTC, 85° at 11:34 and 88° at 11:46. I
 echo was at least 11 dB weaker, that is, about 13 times weaker in power. The first day's result was therefore not a coincidence of one afternoon or of one direction.
 
 [**One direction only: the echo weakens.**]{#one-direction} For one run I switched the antenna from bidirectional to its normal, one-direction mode, without turning it.
-A normal beam is stronger towards the front. An echo coming from the front would therefore have become *stronger*. It became 4.9 dB *weaker*, about three times less power, with an uncertainty of about 1 dB due to fading, and it was strong again a few minutes later, back in bidirectional mode. That is what
+A normal beam is stronger towards the front. An echo coming from the front would therefore have become *stronger*. It became 4.9 dB *weaker* (@fig-results2, d), about three times less power, with an uncertainty of about 1 dB due to fading, and it was strong again a few minutes later, back in bidirectional mode. That is what
 a trip around the world predicts: a wave that leaves by the front comes back from behind, and the other way round, so in both cases it passes once through the weak
 back of the antenna. The antenna model suggested an even larger loss, about 13 dB, so this test supports the direction of arrival but does not measure the
 antenna precisely.

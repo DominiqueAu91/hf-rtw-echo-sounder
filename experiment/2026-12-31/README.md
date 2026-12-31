@@ -8,7 +8,7 @@ The last run was made with the dial on 21 180.12 kHz. Kit 3.6; echo strength wit
 
 | File | Content |
 |---|---|
-| `data/*_profile.csv`, `data/*_report.json` | analyzer output of five runs, same columns as on 22 December |
+| `data/*_profile.csv`, `data/*_report.json` | analyzer output of the six runs, same columns as on 22 December |
 | `make_rtw_figure.py` | recomputes `runs.csv` and draws the detection figure |
 | `runs.csv`, `rtw_echo_21MHz_20261231.png` | the table of the six runs and the figure |
 | `data/HDSDR_20261231_114626Z_21180kHz_RF_strength.csv` | echo strength of the 20-minute run, one line per 20 s, written by the analyzer |
@@ -26,7 +26,7 @@ python make_strength_figure.py
 ## Reading the data with care
 
 - All runs were made at 85°, except the control, 90° further, at 175°.
-- The unidirectional run (11:38:50 UTC) has a report and a strength file, but no profile file. Its strength in 20 s blocks varies from −0.7 to
+- The unidirectional run (11:38:50 UTC) was made at the same heading. Its strength in 20 s blocks varies from −0.7 to
   +4.4 dB; their scatter gives about ±1 dB on the mean of the run, hence on its 4.9 dB difference with the run before.
 - At 175° the echo is *not detected*: at least 11 dB weaker than in the two runs around it (95 %).
 - `timing_slope_us_per_s` is the slope of the echo delay before any correction. The analyzer corrected it in the 11:33 run only.
