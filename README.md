@@ -34,7 +34,7 @@ The second lap was not detected: at least 15.7 dB weaker than the first (95 % li
 | 10:28 | 175° | 238 | not detected | 2.3 (5.5) | below −5.8 dB (95 %) |
 | 10:34 | 85° | 238 | detected | 50.6 (5.5) | +5.4 dB |
 | 11:33 | 85° | 238 | detected | 69.5 (5.5) | +6.6 dB |
-| about 11:38 | 85°, unidirectional | 238 | detected | 22.3 (5.5) | +1.7 dB (read from the screen) |
+| 11:38 | 85°, unidirectional | 237 | detected | 22.3 (5.5) | +1.7 dB |
 | 11:46 (20 min) | 85° | 2398 | detected | 354.6 (5.1) | +8.7 dB |
 
 The second lap was again not detected: at least 20.0 dB weaker than the first.

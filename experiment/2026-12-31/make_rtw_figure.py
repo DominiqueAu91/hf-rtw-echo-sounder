@@ -5,6 +5,7 @@ needs: numpy, scipy, matplotlib. The statistics are those of ../2026-12-22/make_
 """
 import csv
 import importlib.util
+import json
 import sys
 from pathlib import Path
 
@@ -21,9 +22,7 @@ BLUE, GREY, RED, NOTE = day1.BLUE, day1.GREY, day1.RED, day1.NOTE
 
 RUNS = [("101943Z", 85), ("102832Z", 175), ("103405Z", 85), ("113348Z", 85), ("114626Z", 85)]
 UL_WINDOW = (137.3, 140.5)       # ms, where the two 85 deg runs around it put the echo (+-1.5 ms)
-# No file for the unidirectional run: values read from the program's screen, time approximate.
-UNIDIRECTIONAL = dict(start_utc="about 11:38", antenna="unidirectional", heading_deg=85, bursts=238, echo="detected",
-                      delay_ms="139.24", z=22.3, threshold_z=5.5, snr_per_burst_db=1.7, rtw2_ul95_rel_rtw1_db=-7.9, source="screen")
+UNIDIRECTIONAL = "113850Z"       # same heading, antenna in one-direction mode; report only, no profile file
 
 data = {s: day1.load(HERE / "data", s) for s, _ in RUNS}
 ul, zmax, _ = day1.upper_limit(data["102832Z"][0], *UL_WINDOW)
@@ -33,7 +32,7 @@ rows = []
 for stamp, az in RUNS:
     d, rep = data[stamp]
     r = day1.rtw1(rep)
-    row = dict(start_utc=f"{stamp[:2]}:{stamp[2:4]}:{stamp[4:6]}", antenna="bidirectional", heading_deg=az, source="files",
+    row = dict(start_utc=f"{stamp[:2]}:{stamp[2:4]}:{stamp[4:6]}", antenna="bidirectional", heading_deg=az,
                bursts=int(d["bursts"].max()), threshold_z=f"{d['threshold_z'].min():.1f}")
     if r:
         row.update(echo="detected", delay_ms=f"{r['delay_ms']:.2f}", z=r["z"], snr_per_burst_db=r["snr_per_burst_db"],
@@ -42,9 +41,14 @@ for stamp, az in RUNS:
     else:
         row.update(echo="not detected", z=f"{zmax:.1f}", ul95_snr_per_burst_db=f"{ul:.1f}")
     rows.append(row)
-rows.insert(4, UNIDIRECTIONAL)
+with open(next((HERE / "data").glob(f"*_{UNIDIRECTIONAL}_*report.json"))) as f:
+    rep = json.load(f)
+r = day1.rtw1(rep)
+rows.insert(4, dict(start_utc="11:38:50", antenna="unidirectional", heading_deg=85, bursts=r["bursts"], echo="detected",
+                    delay_ms=f"{r['delay_ms']:.2f}", z=r["z"], threshold_z=rep["rtw2"]["z_threshold"], snr_per_burst_db=r["snr_per_burst_db"],
+                    rtw2_ul95_rel_rtw1_db=rep["rtw2"]["ul_rel_rtw1_db"]))
 cols = ["start_utc", "antenna", "heading_deg", "bursts", "echo", "delay_ms", "z", "threshold_z", "snr_per_burst_db", "ul95_snr_per_burst_db",
-        "rtw2_ul95_rel_rtw1_db", "timing_slope_us_per_s", "timing_slope_1sigma", "source"]
+        "rtw2_ul95_rel_rtw1_db", "timing_slope_us_per_s", "timing_slope_1sigma"]
 with open(OUT / "runs.csv", "w", newline="") as f:
     w = csv.DictWriter(f, cols, restval="")
     w.writeheader()

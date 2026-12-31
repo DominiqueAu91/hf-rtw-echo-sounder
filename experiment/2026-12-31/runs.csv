@@ -1,7 +1,7 @@
-start_utc,antenna,heading_deg,bursts,echo,delay_ms,z,threshold_z,snr_per_burst_db,ul95_snr_per_burst_db,rtw2_ul95_rel_rtw1_db,timing_slope_us_per_s,timing_slope_1sigma,source
-10:19:43,bidirectional,85,238,detected,138.76,54.6,5.5,5.6,,-10.5,-0.8132,0.5286,files
-10:28:32,bidirectional,175,238,not detected,,2.3,5.5,,-5.8,,,,files
-10:34:05,bidirectional,85,238,detected,138.95,50.6,5.5,5.4,,-10.7,2.1893,0.6133,files
-11:33:48,bidirectional,85,238,detected,139.34,69.5,5.5,6.6,,-13.1,1.9044,0.3612,files
-about 11:38,unidirectional,85,238,detected,139.24,22.3,5.5,1.7,,-7.9,,,screen
-11:46:26,bidirectional,85,2398,detected,139.20,354.6,5.1,8.7,,-20.0,-0.0653,0.0337,files
+start_utc,antenna,heading_deg,bursts,echo,delay_ms,z,threshold_z,snr_per_burst_db,ul95_snr_per_burst_db,rtw2_ul95_rel_rtw1_db,timing_slope_us_per_s,timing_slope_1sigma
+10:19:43,bidirectional,85,238,detected,138.76,54.6,5.5,5.6,,-10.5,-0.8132,0.5286
+10:28:32,bidirectional,175,238,not detected,,2.3,5.5,,-5.8,,,
+10:34:05,bidirectional,85,238,detected,138.95,50.6,5.5,5.4,,-10.7,2.1893,0.6133
+11:33:48,bidirectional,85,238,detected,139.34,69.5,5.5,6.6,,-13.1,1.9044,0.3612
+11:38:50,unidirectional,85,237,detected,139.24,22.3,5.5,1.7,,-7.9,,
+11:46:26,bidirectional,85,2398,detected,139.20,354.6,5.1,8.7,,-20.0,-0.0653,0.0337
