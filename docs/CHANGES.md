@@ -87,3 +87,17 @@
 ## v3.0 (21 Dec 2026)
 
 * First version with a true m-sequence code, delays referred to the transmitted burst and a stated false-alarm probability.
+
+## v3.7 (31 Dec 2026): echo strength versus time
+
+* New *Strength* tab, `_strength.png` and `_strength.csv`: SNR per burst of the main echo in dB for each block
+  (`--block_s`, default 20 s) against UTC, single bursts in grey, and the echo and noise levels separately (dB re full
+  scale of the IQ file, comparable between recordings only if the receiver gain was not changed). Works on existing recordings.
+* The echo is read on a smooth delay track, not at each block's own maximum, which would bias weak blocks upward. Blocks
+  below 2 sigma are shown as 95 % upper limits. Error bars cover noise only, not fading within the block.
+* Simulator: `--fade period_s,depth_db` adds a known slow fading.
+* Simulation, 600 s, 12 dB peak-to-peak fading, 1.9 us/s timing drift, +6 dB noise for 100 s: echo level range measured
+  12.3 dB, median block error 0.2 dB, largest 1.9 dB (in a fade). Constant echo at 2.7 dB/burst: 1.8 dB
+  peak-to-peak scatter between blocks, from noise alone. No echo: no strength output.
+* First on-air use: 20-minute recording of 31 December 2026 (start 11:46 UTC).
+* `delay_ms` in `_strength.csv` is the fitted smooth track, not an independent measurement per block.

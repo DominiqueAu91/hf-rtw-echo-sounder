@@ -24,7 +24,7 @@ Example:
   python analyze.py capture_RF.wav --schedule rtw.json --dial_hz 28074000 --lo_hz 28080000
   python analyze.py capture_RF.wav --schedule rtw.json --offset_hz -4500 --tref tx
 """
-import argparse, warnings as warnings_mod, json, os, sys
+import argparse, warnings as warnings_mod, datetime, json, os, re, sys
 from fractions import Fraction
 import numpy as np
 from scipy import signal, stats
@@ -207,6 +207,73 @@ def dilate(mask, n):
     if n <= 0:
         return mask
     return signal.fftconvolve(mask.astype(float), np.ones(2 * n + 1), mode="same") > 0.5
+
+
+def utc_from_name(path):
+    """Recording start from an HDSDR file name (HDSDR_20261231_114626Z_...); None if absent.
+    The trailing Z is required: without it HDSDR was set to name its files in local time."""
+    m = re.search(r"(\d{8})_(\d{6})Z", os.path.basename(path))
+    try:
+        return datetime.datetime.strptime(m[1] + m[2], "%Y%m%d%H%M%S") if m else None
+    except ValueError:
+        return None
+
+
+def echo_strength(Zr, scale, W, valid, tk_s, taus_ms, m0, block_s, Efull, ref_len, fs, chiprate):
+    """Strength of one echo versus time, per burst and per block of `block_s` seconds.
+
+    Zr[burst, delay]: correlation power / its expected noise level (1 = noise alone) in the Doppler row
+    of the echo, so mean(Zr) - 1 is the SNR per burst after decoding. The echo is read on a smooth delay
+    track (parabola through the clear blocks), never at each block's own maximum: that would bias weak
+    blocks upward. Error bars: noise statistics only (1 sigma), for an echo constant within the block.
+    """
+    blk = ((tk_s - tk_s[0]) // block_s).astype(int)
+    nblk = blk[-1] + 1
+    hw = max(2, int(round(1.5e-3 * fs)))
+    w0, w1 = max(0, m0 - hw), min(taus_ms.size, m0 + hw + 1)
+    tb, db, wb = [], [], []
+    for i in range(nblk):
+        q = blk == i
+        if q.sum() < 5:
+            continue
+        prof = np.nanmean(Zr[q, w0:w1], 0) - 1
+        if not np.isfinite(prof).any():
+            continue
+        j = int(np.nanargmax(prof))
+        if prof[j] * np.sqrt(q.sum()) > 10 and 0 < j < prof.size - 1:
+            a_, b_, c_ = prof[j - 1:j + 2]
+            fr = 0.5 * (a_ - c_) / (a_ - 2 * b_ + c_ - 1e-30)
+            tb.append(tk_s[q].mean()); db.append(w0 + j + fr); wb.append(prof[j])
+    if len(tb) >= 5:
+        u = lambda t: (t - tk_s[0]) / max(tk_s[-1] - tk_s[0], 1e-9)
+        track = np.polyval(np.polyfit(u(np.array(tb)), db, 2, w=np.sqrt(wb)), u(tk_s))
+    else:
+        track = np.full(tk_s.size, float(m0))
+    track = np.clip(track, w0, w1 - 1)
+    j0 = np.minimum(np.floor(track).astype(int), taus_ms.size - 2)
+    fr, kb = track - j0, np.arange(tk_s.size)
+    at = lambda A: (1 - fr) * A[kb, j0] + fr * A[kb, j0 + 1]
+    use = valid[kb, j0] & valid[kb, j0 + 1]
+    snr = np.where(use, at(Zr) - 1, np.nan)                    # linear, noise alone averages 0
+    sc, w = at(scale), at(W)
+    out = {k: np.full(nblk, np.nan) for k in ("t_s", "snr", "sigma", "echo_dbfs", "noise_dbfs", "delay_ms")}
+    cnt = np.zeros(nblk, int)
+    for i in range(nblk):
+        q = (blk == i) & use
+        cnt[i] = q.sum()
+        if cnt[i] < 5:                                         # e.g. a CW-ID gap
+            continue
+        s = snr[q].mean()
+        out["t_s"][i] = tk_s[q].mean(); out["snr"][i] = s
+        out["sigma"][i] = np.sqrt((1 + 2 * max(s, 0)) / cnt[i])
+        out["delay_ms"][i] = np.interp(track[q].mean(), np.arange(taus_ms.size), taus_ms)
+        # received levels at the IQ input, before decoding; noise in a bandwidth = chip rate
+        out["noise_dbfs"][i] = 10 * np.log10(sc[q].mean() * chiprate / fs)
+        a2 = snr[q].sum() / np.sum(w[q] / sc[q])
+        out["echo_dbfs"][i] = 10 * np.log10(a2 * Efull / ref_len) if a2 > 0 else np.nan
+    out["ok"] = out["snr"] > 2 * out["sigma"]                  # False where NaN
+    out["echo_dbfs"][~out["ok"]] = np.nan
+    return dict(out, bursts=cnt, burst_t_s=tk_s, burst_snr=snr, block_s=block_s)
 
 
 class AnalysisError(Exception):
@@ -625,6 +692,31 @@ def _analyze(wav, schedule, log=print, **kw):
                 if signif and mode != "edges":
                     log("  (not corrected: the time reference is the direct signal, so this is a real delay change)")
 
+    # ---- 6b'. strength of the main echo versus time (after any timing-drift correction)
+    strength = None
+    main_ = r1 or max((d for d in det if d.get("above_control", True)), key=lambda d: d["z"], default=None)
+    if main_ is not None and tk.size >= 5:
+        m0 = int(np.argmin(np.abs(tau_ms - main_["delay_ms"])))
+        strength = echo_strength(Z[best_d[m0]], scale, W, valid, tk / fs, tau_ms, m0, a.block_s,
+                                 Efull, L, fs, p["chiprate"])
+        utc0 = utc_from_name(wav)
+        okb = strength["ok"]
+        strength.update(label=main_["label"], echo_ms=main_["delay_ms"], utc0=utc0, summary=None)
+        if okb.any():
+            v = 10 * np.log10(strength["snr"][okb]); e_ = strength["echo_dbfs"][okb]; n_ = strength["noise_dbfs"][okb]
+            strength["summary"] = dict(
+                label=main_["label"], delay_ms=main_["delay_ms"], block_s=a.block_s,
+                recording_start_utc=utc0.isoformat() + "Z" if utc0 else None,
+                blocks=int(np.isfinite(strength["snr"]).sum()), blocks_with_echo=int(okb.sum()),
+                snr_db_min=round(float(v.min()), 1), snr_db_median=round(float(np.median(v)), 1),
+                snr_db_max=round(float(v.max()), 1), echo_level_range_db=round(float(np.ptp(e_)), 1),
+                noise_level_range_db=round(float(np.ptp(n_)), 1))
+            s_ = strength["summary"]
+            log(f"strength of {s_['label']} per {a.block_s:g} s block: SNR/burst {s_['snr_db_min']:+.1f} / "
+                f"{s_['snr_db_median']:+.1f} / {s_['snr_db_max']:+.1f} dB (min/median/max), echo seen in "
+                f"{s_['blocks_with_echo']}/{s_['blocks']} blocks; echo level varies by {s_['echo_level_range_db']:.1f} dB, "
+                f"noise by {s_['noise_level_range_db']:.1f} dB" + ("" if utc0 else " (no UTC start in the file name)"))
+
     # ---- 6c. coherent search: FFT over Mc slots (a few s) per delay, then incoherent over blocks
     coh = None
     if coh_on:
@@ -772,7 +864,7 @@ def _analyze(wav, schedule, log=print, **kw):
                 envelope=(env_t, env_db), spectrum=spectrum, offset_hz=a.offset_hz, pfa=a.pfa,
                 burst_avg=burst_avg, warnings=warnings, zctl=zctl, zctl_max=zctl_max, noise_db=10 * np.log10(mu / np.nanmedian(mu)), burst_noise_db=nb_db,
                 uncalibrated=(mode == "edges" and a.tx_latency_ms is None), period_s=fit["P"] / fs, selfcal=selfcal, rd=rd,
-                drift=drift, coherent=coh, rtw2=rtw2, timing_slope=a.timing_slope)
+                drift=drift, strength=strength, coherent=coh, rtw2=rtw2, timing_slope=a.timing_slope)
 
 
 # ---------------------------------------------------------------- plotting (shared with the GUI)
@@ -869,6 +961,50 @@ def plot_heat(ax, r, fig=None):
     uncal_note(ax, r)
 
 
+def plot_strength(fig, r):
+    """Echo strength versus time: SNR per burst (top), echo and noise levels apart (bottom)."""
+    s = r.get("strength")
+    if s is None:
+        fig.subplots().text(0.5, 0.5, "no echo detected: no strength to plot", ha="center"); return
+    a1, a2 = fig.subplots(2, 1, sharex=True, gridspec_kw=dict(height_ratios=[1.6, 1]))
+    u0 = s["utc0"]
+    tx = (lambda t: [u0 + datetime.timedelta(seconds=float(v)) for v in t]) if u0 else (lambda t: t)
+    db = lambda v: 10 * np.log10(np.where(v > 0, v, np.nan))
+    b = np.asarray(s["burst_snr"])
+    vis = np.isfinite(b) & (b > 0.1)
+    a1.plot(tx(s["burst_t_s"][vis]), db(b[vis]), ".", ms=2, color="0.6", alpha=0.6,
+            label="single bursts (only those above -10 dB)")
+    have, ok = np.isfinite(s["snr"]), s["ok"]
+    t = np.where(have, s["t_s"], s["burst_t_s"][0] + (np.arange(ok.size) + 0.5) * s["block_s"])
+    y = np.where(ok, db(s["snr"]), np.nan)                     # NaN = gap in the line
+    lo, hi = db(s["snr"] - s["sigma"]), db(s["snr"] + s["sigma"])
+    a1.plot(tx(t), y, "-", lw=1.2, color="tab:blue")
+    a1.errorbar(tx(t[ok]), y[ok], yerr=[(y - lo)[ok], (hi - y)[ok]], fmt="o", ms=4, lw=1, color="tab:blue",
+                label=f"mean of {s['block_s']:g} s blocks (bars: noise only, 1 sigma)")
+    no = have & ~ok
+    if no.any():
+        a1.plot(tx(t[no]), db(np.maximum(s["snr"], 0) + 1.645 * s["sigma"])[no], "v", mfc="none", color="tab:red",
+                label="not seen in this block: 95 % upper limit")
+    a1.set_ylabel("SNR per burst after decoding (dB)")
+    a1.set_title(f"{r['file']}  |  {s['label']} at {s['echo_ms']:.1f} ms", fontsize=10)
+    a1.legend(fontsize=8, loc="lower right"); a1.grid(alpha=0.3)
+    a2.plot(tx(t), s["echo_dbfs"], "o-", ms=3, lw=1.2, color="tab:blue", label="echo")
+    a2.plot(tx(t), s["noise_dbfs"], "s-", ms=3, lw=1.2, color="tab:orange",
+            label=f"noise in {r['schedule']['chiprate']:g} Hz")
+    a2.set_ylabel("level at the IQ input\n(dB re full scale)")
+    a2.legend(fontsize=8); a2.grid(alpha=0.3)
+    if u0:
+        import matplotlib.dates as md
+        loc = md.AutoDateLocator()
+        a2.xaxis.set_major_locator(loc)
+        a2.xaxis.set_major_formatter(md.DateFormatter("%H:%M:%S" if s["burst_t_s"][-1] < 400 else "%H:%M"))
+        if s["burst_t_s"][-1] < 3600:
+            a2.xaxis.set_minor_locator(md.MinuteLocator())
+        a2.set_xlabel(f"UTC, {u0:%d %b %Y}")
+    else:
+        a2.set_xlabel("Recording time (s)  [no UTC start time in the file name]")
+
+
 def plot_rd(fig, r):
     rd = r.get("rd")
     if rd is None:
@@ -938,6 +1074,21 @@ def _write_outputs(r, out, dark=False):
                                            r["noise_db"], np.nanmax(r["zctl"], 0) if len(r["zctl"]) else r["zthr"] * np.nan],
                delimiter=",", header="delay_ms,zscore,threshold_z,bursts,best_doppler_hz,noise_rel_db,control_max_z",
                comments="", fmt="%.4f")
+    s = r.get("strength")
+    if s is not None:
+        db = lambda v: f"{10 * np.log10(v):.2f}" if v > 0 else ""
+        num = lambda v, n: f"{v:.{n}f}" if np.isfinite(v) else ""
+        with open(out + "_strength.csv", "w", newline="") as f:
+            w = csv.writer(f)
+            w.writerow(["time_s", "utc", "bursts", "echo_seen", "snr_per_burst_db", "snr_minus_1sigma_db",
+                        "snr_plus_1sigma_db", "upper_limit_95_db", "echo_dbfs", "noise_dbfs", "delay_ms"])
+            for i in np.flatnonzero(np.isfinite(s["snr"])):
+                v, e, seen = s["snr"][i], s["sigma"][i], bool(s["ok"][i])
+                utc = (s["utc0"] + datetime.timedelta(seconds=float(s["t_s"][i]))).strftime("%Y-%m-%dT%H:%M:%SZ") \
+                    if s["utc0"] else ""
+                w.writerow([f"{s['t_s'][i]:.1f}", utc, s["bursts"][i], seen]
+                           + ([db(v), db(v - e), db(v + e), ""] if seen else ["", "", "", db(max(v, 0) + 1.645 * e)])
+                           + [num(s["echo_dbfs"][i], 2), num(s["noise_dbfs"][i], 2), num(s["delay_ms"][i], 3)])
     rep = dict(file=r["file"], tref=r["tref"], bursts_fitted=int(r["fit"]["keep"].sum()),
                timing_residual_rms_ms=float(np.sqrt(np.mean(r["res_ms"] ** 2))), clock_drift_ppm=r["drift_ppm"],
                offset_hz=r["offset_hz"], doppler_grid_hz=r["doppler_grid"].tolist(), pfa=r["pfa"],
@@ -945,7 +1096,7 @@ def _write_outputs(r, out, dark=False):
                timing_uncalibrated=r["uncalibrated"],
                timing_drift_corrected_us_per_s=round(1e6 * r.get("timing_slope", 0.0), 4),
                drift_before_correction=_strip(r.get("drift_before")), drift=_strip(r.get("drift")),
-               rtw2=r.get("rtw2"),
+               rtw2=r.get("rtw2"), strength=s["summary"] if s else None,
                coherent=None if not r.get("coherent") else {k: v for k, v in r["coherent"].items() if k not in ("z", "zthr")}, self_calibration=r.get("selfcal"),
                schedule=r["schedule"])
     with open(out + "_report.json", "w") as f:
@@ -961,6 +1112,9 @@ def _write_outputs(r, out, dark=False):
         fig.tight_layout(); fig.savefig(out + "_echoes.png", dpi=150)
         fig = Figure(figsize=(11, 3.5)); plot_timing(fig.subplots(), r, fig)
         fig.tight_layout(); fig.savefig(out + "_timing.png", dpi=120)
+        if s is not None:
+            fig = Figure(figsize=(11, 6.5)); plot_strength(fig, r)
+            fig.tight_layout(); fig.savefig(out + "_strength.png", dpi=150)
         if r.get("rd") is not None:
             fig = Figure(figsize=(12, 5)); plot_rd(fig, r)
             fig.tight_layout(); fig.savefig(out + "_rangedoppler.png", dpi=130)
@@ -1002,7 +1156,8 @@ def main():
         sys.exit(str(e))
     out = out or os.path.splitext(wav)[0]
     write_outputs(r, out, dark)
-    print(f"outputs: {out}_echoes.png, _timing.png, _detections.csv, _profile.csv, _report.json")
+    print(f"outputs: {out}_echoes.png, _timing.png, _detections.csv, _profile.csv, _report.json"
+          + (", _strength.png, _strength.csv" if r.get("strength") else ""))
 
 
 if __name__ == "__main__":

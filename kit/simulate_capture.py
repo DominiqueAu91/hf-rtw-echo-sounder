@@ -29,6 +29,9 @@ def main():
     ap.add_argument("--cat_delay_ms", type=float, default=15.0, help="PTT command -> RX mute delay")
     ap.add_argument("--tx_visible", type=int, default=1, help="1: TX leaks into IQ (+40 dB), 0: RX muted")
     ap.add_argument("--coherence_s", type=float, default=2.0, help="fading coherence time")
+    ap.add_argument("--fade", default=None,
+                    help="period_s,depth_db: slow known fading, echo level = depth/2*cos(2*pi*t/period) dB, "
+                         "t from the first burst (use with a huge --coherence_s to have nothing else)")
     ap.add_argument("--unmute_db", type=float, default=0.0, help="extra noise right after the RX un-mutes (dB)")
     ap.add_argument("--unmute_ms", type=float, default=30.0, help="decay time constant of that extra noise")
     ap.add_argument("--mute", type=int, default=1, help="1: RX muted while keyed (own rig); 0: remote SDR (KiwiSDR)")
@@ -56,6 +59,8 @@ def main():
     sig = (rng.standard_normal(Ns) + 1j * rng.standard_normal(Ns)) / np.sqrt(2)   # unit noise
     noise3k = 3000.0 / fs                                                         # noise power in 3 kHz
     rho = np.exp(-p["period_ms"] * 1e-3 / a.coherence_s)
+    fT, fD = [float(v) for v in a.fade.split(",")] if a.fade else (1.0, 0.0)
+    fade = 10 ** (fD / 40 * np.cos(2 * np.pi * (t_tx - t_tx[0]) / fT))             # amplitude
     for e in a.echo:
         d_ms, snr_db, fd, spread = [float(v) for v in e.split(",")]
         amp = np.sqrt(10 ** (snr_db / 10) * noise3k) / np.sqrt(np.mean(wave ** 2))
@@ -68,7 +73,7 @@ def main():
                 s = int(round((t0 + (d_ms + oi) * 1e-3) * fs))
                 if 0 <= s and s + L < Ns:
                     tt = np.arange(L) / fs
-                    sig[s:s + L] += amp * gi * wave_c * np.exp(2j * np.pi * fd * (t0 + oi * 1e-3 + d_ms * 1e-3 + tt))
+                    sig[s:s + L] += amp * fade[kk] * gi * wave_c * np.exp(2j * np.pi * fd * (t0 + oi * 1e-3 + d_ms * 1e-3 + tt))
     damp = 100.0 if a.direct_db is None else \
         np.sqrt(10 ** (a.direct_db / 10) * noise3k) / np.sqrt(np.mean(wave ** 2))
     # transmitter + RX gating
