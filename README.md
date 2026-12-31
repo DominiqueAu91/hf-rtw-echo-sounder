@@ -59,7 +59,7 @@ python tests/test_kit.py        # about one minute
 | `bs` preset (backscatter) | simulation only |
 | `sea` preset (sea-surface echoes) | simulation only, **no sea echo observed so far** |
 | Transmit timing locked to the sound-card clock (new in 3.6) | simulation only: written after the last transmission of 22 December |
-| Echo strength versus time (new in 3.7) | simulation only so far |
+| Echo strength versus time (new in 3.7) | checked in simulation, then used on one 20-minute on-air recording (31 December) |
 | Any transceiver other than the IC-7610 | not tested |
 
 ## Licence

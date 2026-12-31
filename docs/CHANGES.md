@@ -99,3 +99,5 @@
 * Simulation, 600 s, 12 dB peak-to-peak fading, 1.9 us/s timing drift, +6 dB noise for 100 s: echo level range measured
   12.3 dB, median block error 0.2 dB, largest 1.9 dB (in a fade). Constant echo at 2.7 dB/burst: 1.8 dB
   peak-to-peak scatter between blocks, from noise alone. No echo: no strength output.
+* First on-air use: 20-minute recording of 31 December 2026 (start 11:46 UTC).
+* `delay_ms` in `_strength.csv` is the fitted smooth track, not an independent measurement per block.
