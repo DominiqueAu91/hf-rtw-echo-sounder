@@ -11,7 +11,7 @@ This repository holds everything behind the experiment made by Dominique Auprinc
 - **Read the story:** [`article/index.qmd`](article/index.qmd), written for radio amateurs, no signal-processing background needed.
 - **Repeat it:** [`docs/REPLICATE.md`](docs/REPLICATE.md), step by step: a test that needs no radio, the Icom USB drivers and HDSDR, then the experiment.
 - **Check the numbers:** [`experiment/2026-12-22/`](experiment/2026-12-22/), data files and the script that recomputes the table and figure;
-  [`experiment/2026-12-31/`](experiment/2026-12-31/), second day, with the strength of the echo over 20 minutes.
+  [`experiment/2026-12-31/`](experiment/2026-12-31/), second day, same content, with the strength of the echo over 20 minutes.
 
 ## Result in short
 
@@ -26,16 +26,16 @@ This repository holds everything behind the experiment made by Dominique Auprinc
 
 The second lap was not detected: at least 15.7 dB weaker than the first (95 % limit, 20-minute run).
 
-**31 December 2026** (values read from the program's screen)
+**31 December 2026**
 
-| Time (UTC) | Antenna | Bursts used | Echo | Score z (threshold) | SNR per burst, after decoding |
+| Start (UTC) | Antenna | Bursts used | Echo | Score z (threshold) | SNR per burst, after decoding |
 |---|---|---|---|---|---|
-| 10:25 | 80° | 238 | detected | 55 (5.5) | +5.6 dB |
-| 10:30 | 170° | 238 | not detected | below 4 (5.5) | below about −5 dB |
-| 10:35 | 80° | 238 | detected | 51 (5.5) | +5.4 dB |
-| 11:35 | 85° (planned) | 238 | detected | 69 (5.5) | +6.6 dB |
-| 11:40 | 85° (planned), unidirectional | 238 | detected | 22 (5.5) | +1.7 dB |
-| 11:46 (20 min) | 88° (planned) | 2398 | detected | 355 (5.1) | +8.7 dB |
+| 10:19 | 85° | 238 | detected | 54.6 (5.5) | +5.6 dB |
+| 10:28 | 175° | 238 | not detected | 2.3 (5.5) | below −5.8 dB (95 %) |
+| 10:34 | 85° | 238 | detected | 50.6 (5.5) | +5.4 dB |
+| 11:33 | 85° | 238 | detected | 69.5 (5.5) | +6.6 dB |
+| about 11:38 | 85°, unidirectional | 238 | detected | 22.3 (5.5) | +1.7 dB (read from the screen) |
+| 11:46 (20 min) | 85° | 2398 | detected | 354.6 (5.1) | +8.7 dB |
 
 The second lap was again not detected: at least 20.0 dB weaker than the first.
 
@@ -49,7 +49,7 @@ absolute delay.
 |---|---|
 | [`kit/`](kit/) | Python software, version 3.7: burst generator, transmitter control, analyzer, simulator, graphical interface |
 | [`experiment/2026-12-22/`](experiment/2026-12-22/) | Burst schedules, processed data, results table, figure and its script |
-| [`experiment/2026-12-31/`](experiment/2026-12-31/) | Second day: table of runs, echo strength data, figure and its script |
+| [`experiment/2026-12-31/`](experiment/2026-12-31/) | Second day: processed data, table, two figures and their scripts |
 | [`article/`](article/) | Quarto article and the script of its explanatory figures |
 | [`docs/`](docs/) | Replication guide, change log |
 | [`tests/`](tests/) | End-to-end checks, no radio needed |
@@ -75,7 +75,7 @@ python tests/test_kit.py        # about one minute
 | `tx` and `fold` timing modes (transmitted signal visible in the recording, remote receivers) | simulation only |
 | `bs` preset (backscatter) | simulation only |
 | `sea` preset (sea-surface echoes) | simulation only, **no sea echo observed so far** |
-| Transmit timing locked to the sound-card clock (new in 3.6) | used on the air on 31 December; a timing drift of up to about 2 µs/s was still present, cause not established |
+| Transmit timing locked to the sound-card clock (new in 3.6) | used on the air on 31 December: no steady drift left over 20 minutes (below 0.1 µs/s, against 1.1 before), but the delay still wandered by about 0.2 ms |
 | Echo strength versus time (new in 3.7) | checked in simulation, then used on one 20-minute on-air recording (31 December) |
 | Any transceiver other than the IC-7610 | not tested |
 

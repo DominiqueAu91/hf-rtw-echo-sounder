@@ -149,24 +149,25 @@ than the first (95 % confidence). That is no surprise: at Stanford the second la
 ### Second day: 31 December {#second-day}
 
 Nine days later I started in the late morning instead of the afternoon. The Sun was then in another part of the sky, so the best path had to be another one: the rule
-of 90° from the Sun gives about 70° at 10:30 UTC, 85° an hour later and 88° at 11:47. I used headings of 80° to 90°, which in bidirectional mode also means 260° to 270°.
+of 90° from the Sun gives 67° at 10:19 UTC, 85° at 11:34 and 88° at 11:46. I chose 85° and kept it for the whole session, except for the control. In bidirectional mode this also means 265°.
 
-| Time (UTC) | Antenna | Bursts used | Echo | Score *z* | Strength after decoding, per burst |
+![Second day. (a) to (c): the same measurement at 85°, 175°, then 85° again. (d): search for the second lap in the 20-minute run. Same colours as in @fig-results.](images/results2.png){#fig-results2 fig-alt="Three graphs of detection score against delay. A single sharp peak near 139 milliseconds appears at 85 degrees, is not visible at 175 degrees, and returns at 85 degrees. A fourth graph shows no peak in the window expected for the second lap."}
+
+| Start (UTC) | Antenna | Bursts used | Echo | Score *z* | Strength after decoding, per burst |
 |---|---|---|---|---|---|
-| 10:25 | 80° | 238 | **detected** | 55 | 5.6 dB above noise |
-| 10:30 | 170° | 238 | not detected | below 4 | more than about 5 dB below noise |
-| 10:35 | 80° | 238 | **detected** | 51 | 5.4 dB above noise |
-| 11:35 | 85° | 238 | **detected** | 69 | 6.6 dB above noise |
-| 11:40 | 85°, **one direction only** | 238 | **detected** | 22 | 1.7 dB above noise |
-| 11:46, 20 min | 88° | 2398 | **detected** | 355 | 8.7 dB above noise |
+| 10:19 | 85° | 238 | **detected** | 55 | 5.6 dB above noise |
+| 10:28 | 175° | 238 | not detected | 2.3 | more than 5.8 dB below noise (95 % confidence) |
+| 10:34 | 85° | 238 | **detected** | 51 | 5.4 dB above noise |
+| 11:33 | 85° | 238 | **detected** | 70 | 6.6 dB above noise |
+| about 11:38 | 85°, **one direction only** | 238 | **detected** | 22 | 1.7 dB above noise |
+| 11:46, 20 min | 85° | 2398 | **detected** | 355 | 8.7 dB above noise |
 
-: The six runs of 31 December, as displayed by the program. Times are approximate, except the last. The headings of the last three runs are the planned ones.
-The threshold is 5.5, and 5.1 for the last run. {#tbl-results2 .responsive}
+: The six runs of 31 December. The threshold is 5.5, and 5.1 for the last run. {#tbl-results2 .responsive}
 
-![Second day. The path at 80° (solid) and the control at 170° (dashed). Compare with @fig-map: the day/night boundary has moved, and the path used has moved with it.](images/map2.png){#fig-map2 fig-alt="World map with the night side shaded and two great circles through France. The one leaving at 80 degrees crosses the Middle East, the Indian Ocean, Australia, the Pacific and the north of South America; the one leaving at 170 degrees crosses Africa, Antarctica, the Pacific and the Arctic."}
+![Second day. The path at 85° (solid) and the control at 175° (dashed). Compare with @fig-map: the day/night boundary has moved, and the path used has moved with it.](images/map2.png){#fig-map2 fig-alt="World map with the night side shaded and two great circles through France. The one leaving at 85 degrees crosses the Middle East, the Indian Ocean, Australia, the Pacific and the north of South America; the one leaving at 175 degrees crosses Africa, Antarctica, the Pacific and the Arctic."}
 
-**The same on/off/on test, on another path.** Echo at 80°, no detection at 170°, echo again at 80°, all within about a quarter of an hour. At 170° the
-echo was at least 10 dB weaker, that is, ten times weaker in power. The first day's result was therefore not a coincidence of one afternoon or of one direction.
+**The same on/off/on test, on another path.** Echo at 85°, no detection at 175°, echo again at 85°, all within about a quarter of an hour. At 175° the
+echo was at least 11 dB weaker, that is, about 13 times weaker in power. The first day's result was therefore not a coincidence of one afternoon or of one direction.
 
 [**One direction only: the echo weakens.**]{#one-direction} For one run I switched the antenna from bidirectional to its normal, one-direction mode, without turning it.
 A normal beam is stronger towards the front. An echo coming from the front would therefore have become *stronger*. It became 4.9 dB *weaker*, about three times less power, and it was strong again a few minutes later, back in bidirectional mode. That is what
@@ -211,20 +212,22 @@ in the direction predicted for each time of day, weaker when the antenna no long
 interval between two laps does not depend on the station's own delay, or a second receiver with a known delay.
 
 **A timing drift was corrected.** During the long run of the first day the delay slid by about 1 µs every second. If the path had really shortened at that rate, the echo would have been
-shifted by about 24 Hz by the Doppler effect, and it was not. The drift therefore comes from the equipment. I first blamed two clocks, that of the
-PC and that of the sound card, running at slightly different speeds. The software now follows the sound card's clock, yet a similar drift was still present on 31 December, so the exact cause is
-not established. I removed it using the echo itself. That sharpens the peak but does not create it.
+shifted by about 24 Hz by the Doppler effect, and it was not. The drift therefore comes from the equipment. The most likely cause was two clocks, that of the
+PC and that of the sound card, running at slightly different speeds. So I changed the software to follow the
+sound card's clock, and the long run of 31 December no longer slid: less than 0.1 µs per second on average. That supports the explanation. The timing is not perfect yet, since the delay still
+wandered by about 0.2 ms, for a reason I have not found. I removed the drift, on the first day and in one short run of the second, using the echo itself. That sharpens the peak but does not create it.
 
-**"Not detected" is not "absent".** A weaker echo may well have existed at 200° or 170°, below what this method can see.
+**"Not detected" is not "absent".** A weaker echo may well have existed at 200° or 175°, below what this method can see.
 
 **The waterfall is not evidence.** HDSDR's waterfall showed faint dashes at the rhythm of the bursts, and it was tempting to call them the echo. But
 weaker dashes were also visible at 200°, where no echo was detected, and the decoded echo should be too weak to see by eye. Part of
 what the waterfall showed was therefore something else, and I do not use it as proof.
 
-**The figures of the second day are less complete.** The values of @tbl-results2 were copied from the program's screen, and the individual bursts of @fig-strength (b) were read from
-its graph, because only the averages had been saved in a file. This is accurate enough for the shape of the curve, not for finer conclusions.
+**Two items of the second day are less precise.** The values of the one-direction run were read from the program's screen. The individual bursts of @fig-strength (b) were read from
+a graph, because only the averages had been saved in a file. This is accurate enough for the shape of the curve, not for finer conclusions.
 
-**Two days, one band, one station.** The headings that worked were close to the 90° rule on both days, but I did not scan all directions, so this does not test the 90° rule itself. Nor do these results say how often
+**Two days, one band, one station.** The headings that worked were within 20° of the 90° rule on both days. On 31 December the echo was also stronger near noon, when
+85° fitted the rule best, than in the morning. But I did not scan the directions, and other causes are possible, so this does not test the rule itself. Nor do these results say how often
 the echo is present.
 
 ## Try it yourself
